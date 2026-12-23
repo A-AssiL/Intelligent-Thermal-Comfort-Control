@@ -1,6 +1,9 @@
 # Presentation Outline — Intelligent Thermal Comfort Control (MP01)
 
 **Target format:** 12-minute talk + 3-minute Q&A (14 slides + backup slides).
+**Project:** Intelligent Thermal Comfort Control
+**Project ID:** MP01 — Smart-Building Control
+**Team Members:** Assil Anoune and Ahmed Aziz
 **Audience assumption:** engineering lecturer(s) and classmates who have not seen the code.
 **Core message (say it twice, at the start and the end):** *An occupancy-aware heating controller saved 8.5 % electricity and slightly improved comfort in the tested 24 h winter day — but the same fixed-lead rule loses comfort under constant cold weather, longer horizons, shorter pre-heat leads and reduced heater power, and the project reports all of it.*
 
@@ -37,8 +40,8 @@ If you must cut to **8 minutes**: drop slides 3 and 8, shorten 10 to the lead-ti
 
 ### Slide 1 — Title (0:30)
 
-- **On the slide:** title, module code, your name, date; a small screenshot is optional.
-- **Say:** "I built a complete test bench for occupancy-aware heating control: a validated single-zone thermal model, two controllers compared under identical conditions, robustness studies, and a local web dashboard that shows the real results. The short version: the smart controller saved 8.5 % electricity with a small comfort gain in the default day — and I can show you four situations where it does not."
+- **On the slide:** project title, MP01, team members Assil Anoune and Ahmed Aziz, module name, academic year 2026–2027, submission date 23 December 2026; a small screenshot is optional.
+- **Say:** "We built a complete test bench for occupancy-aware heating control: a validated single-zone thermal model, two controllers compared under identical conditions, robustness studies, and a local web dashboard that shows the real results. The short version: the smart controller saved 8.5 % electricity with a small comfort gain in the default day — and we can show you four situations where it does not."
 - **Do not:** open with "the smart controller is better". Open with the qualified claim.
 
 ### Slide 2 — The problem and the engineering question (0:45)

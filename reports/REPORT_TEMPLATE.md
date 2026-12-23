@@ -4,13 +4,13 @@
 
 | Field | Value |
 | --- | --- |
-| Module | MP01 — Engineering mini-project |
-| Title | Intelligent Thermal Comfort Control: occupancy-aware heating control versus a conventional thermostat in a validated single-zone thermal model |
-| Author | [Full name] |
-| Student ID | [ID] |
-| Supervisor | [Supervisor] |
-| Institution / course | [Institution, course] |
-| Submission date | [Date] |
+| Project | Intelligent Thermal Comfort Control |
+| Module | Domotics, Smart Home, IoT & Connected Devices |
+| Project ID | MP01 |
+| Team Members | Assil Anoune and Ahmed Aziz |
+| Institution | [Institution — to be completed] |
+| Academic Year | 2026–2027 |
+| Submission Date | 23 December 2026 |
 | Software version | 1.0.0 (local FastAPI backend + vanilla HTML/CSS/JS dashboard) |
 | Repository | Open PowerShell in the project folder |
 

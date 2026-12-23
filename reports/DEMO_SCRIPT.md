@@ -1,6 +1,9 @@
 # Live Demo Script — Intelligent Thermal Comfort Control (MP01)
 
 **Format:** live walkthrough of the running dashboard at `http://127.0.0.1:8000/`.
+**Project:** Intelligent Thermal Comfort Control  
+**Project ID:** MP01 — Smart-Building Control  
+**Team Members:** Assil Anoune and Ahmed Aziz
 **Duration:** ~7 minutes (can be cut to ~4 minutes by skipping steps 4 and 8).
 **Golden rule:** every number you say out loud comes from the screen or from the cheat sheet at the end of this file. If something does not load, switch to the fallback for that step — do not improvise numbers.
 

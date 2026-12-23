@@ -2,6 +2,10 @@
 
 A complete, local engineering mini-project that simulates a single-zone heated room. It compares a conventional thermostat with hysteresis against an occupancy-aware rule-based controller with analytical preheating and presents the results in a dependency-free dashboard.
 
+**Project:** Intelligent Thermal Comfort Control  
+**Project identifier:** MP01 — Smart-Building Control  
+**Team Members:** Assil Anoune and Ahmed Aziz
+
 Everything runs on the local machine. A Python/FastAPI backend performs the physics and control calculations; the HTML/CSS/JavaScript dashboard uses hand-built SVG charts and makes no external CDN or framework requests.
 
 ## 1. Quick start (Windows)

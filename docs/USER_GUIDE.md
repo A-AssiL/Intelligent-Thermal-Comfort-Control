@@ -2,6 +2,10 @@
 
 This guide walks through every part of the dashboard and the common workflows. Startup commands are in the [README](../README.md#1-quick-start-windows).
 
+**Project:** Intelligent Thermal Comfort Control  
+**Project ID:** MP01 — Smart-Building Control  
+**Team Members:** Assil Anoune and Ahmed Aziz
+
 ---
 
 ## 1. Before you start

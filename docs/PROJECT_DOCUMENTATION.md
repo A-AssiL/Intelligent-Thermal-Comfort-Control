@@ -1,5 +1,9 @@
 # Project Documentation — Intelligent Thermal Comfort Control (MP01)
 
+**Project:** Intelligent Thermal Comfort Control  
+**Project ID:** MP01 — Smart-Building Control  
+**Team Members:** Assil Anoune and Ahmed Aziz
+
 This document describes the software architecture, module responsibilities, configuration system, REST API, frontend design, data flows and design decisions. For the equations and controller logic see [`ENGINEERING_MODEL.md`](ENGINEERING_MODEL.md); for measured results see [`TESTING_AND_VALIDATION.md`](TESTING_AND_VALIDATION.md) and [`../reports/RESULTS_TABLE.md`](../reports/RESULTS_TABLE.md).
 
 ---
