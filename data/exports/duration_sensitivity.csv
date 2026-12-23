@@ -1,0 +1,5 @@
+﻿id,name,duration_hours,preheat_lead_time_minutes,baseline_energy_kwh,alternative_energy_kwh,energy_saving_percent,baseline_comfort_percent,alternative_comfort_percent,comfort_difference_pp,baseline_heater_on_hours,alternative_heater_on_hours,baseline_activations,alternative_activations,alternative_unreachable_steps,verdict
+duration_24h,24 h horizon,24,360,43.733333,40,8.536585,74.583333,75,0.416667,21.866667,20,2,2,1,energy_saved_comfort_improved
+duration_48h,48 h horizon,48,360,83.833333,76.266667,9.025845,87.083333,87.083333,0,41.916667,38.133333,4,5,2,energy_saved_comfort_unchanged
+duration_72h,72 h horizon,72,360,123.933333,112.833333,8.956428,91.111111,82.847222,-8.263889,61.966667,56.416667,6,8,3,energy_saved_comfort_degraded
+duration_168h,168 h horizon,168,360,284.7,259.366667,8.898255,95.744048,77.738095,-18.005952,142.35,129.683333,14,20,7,energy_saved_comfort_degraded

@@ -1,0 +1,49 @@
+{
+  "physical": {
+    "initial_indoor_temperature_c": 18.0,
+    "thermal_resistance_k_per_w": 0.01,
+    "thermal_capacitance_j_per_k": 5000000.0,
+    "heater_power_w": 2000.0,
+    "heater_efficiency": 0.95,
+    "internal_heat_gains_w": 0.0
+  },
+  "simulation": {
+    "duration_hours": 24.0,
+    "time_step_seconds": 60.0,
+    "outdoor_temperature": {
+      "profile": "daily_sine",
+      "constant_temperature_c": 5.0,
+      "mean_temperature_c": 5.0,
+      "amplitude_c": 3.0,
+      "peak_hour": 15.0
+    },
+    "occupancy_schedule": [
+      { "start": "07:00", "end": "09:00" },
+      { "start": "17:00", "end": "23:00" }
+    ],
+    "sensor": {
+      "noise_std_c": 0.0,
+      "bias_c": 0.0,
+      "seed": 42
+    }
+  },
+  "comfort": {
+    "lower_c": 20.0,
+    "upper_c": 22.0
+  },
+  "controllers": {
+    "minimum_switch_interval_s": 300.0,
+    "thermostat": {
+      "setpoint_c": 21.0,
+      "lower_threshold_c": 20.0,
+      "upper_threshold_c": 22.0
+    },
+    "occupancy_aware": {
+      "occupied_setpoint_c": 21.0,
+      "setback_setpoint_c": 17.0,
+      "occupied_hysteresis_band_c": 1.0,
+      "unoccupied_hysteresis_band_c": 0.5,
+      "preheat_lead_time_minutes": 360.0
+    }
+  }
+}

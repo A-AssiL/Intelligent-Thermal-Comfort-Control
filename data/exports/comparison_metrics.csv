@@ -1,0 +1,18 @@
+﻿category,metric,unit,conventional_thermostat,occupancy_aware,change_smart_minus_baseline
+Energy,Electrical energy saving vs baseline,%,,8.536585,
+Energy,Electrical energy,kWh,43.733333,40,-3.733333
+Energy,Delivered thermal energy,kWh,41.546667,38,-3.546667
+Occupied comfort,Occupied comfort,%,74.583333,75,0.416667
+Occupied comfort,Occupied discomfort,h,2.033333,2,-0.033333
+Occupied comfort,Degree-hours below comfort band,K·h,0.771718,2.369004,1.597286
+Occupied comfort,Degree-hours above comfort band,K·h,0,0,0
+Occupied comfort,Max occupied comfort deviation,K,0.631789,1.488963,0.857174
+Heater operation,Heater ON time,h,21.866667,20,-1.866667
+Heater operation,Heater duty cycle,%,91.111111,83.333333,-7.777778
+Heater operation,Heater activations (OFF→ON),count,2,2,0
+Heater operation,Unreachable preheat target steps,steps,0,1,1
+Indoor temperature,Average indoor temperature,°C,20.215398,19.277697,-0.937701
+Indoor temperature,Minimum indoor temperature,°C,18,16.931491,-1.068509
+Indoor temperature,Maximum indoor temperature,°C,22.003397,21.996001,-0.007396
+Indoor temperature,Indoor temperature std. deviation,K,1.146252,1.622,0.475748
+Indoor temperature,Final indoor temperature (after last step),°C,21.621392,20.688139,-0.933253

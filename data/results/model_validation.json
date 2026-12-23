@@ -1,0 +1,191 @@
+{
+  "status": "passed",
+  "reference_conditions": {
+    "outdoor_profile": "constant",
+    "outdoor_temperature_c": 5.0,
+    "duration_hours": 24.0,
+    "time_step_seconds": 60.0,
+    "time_step_levels_seconds": [
+      60.0,
+      30.0,
+      10.0
+    ],
+    "analytical_tolerance_c": 0.05
+  },
+  "physical": {
+    "initial_indoor_temperature_c": 18.0,
+    "thermal_resistance_k_per_w": 0.01,
+    "thermal_capacitance_j_per_k": 5000000.0,
+    "heater_power_w": 2000.0,
+    "heater_efficiency": 0.95,
+    "internal_heat_gains_w": 0.0
+  },
+  "physical_checks": [
+    {
+      "id": "parameter_validation",
+      "name": "Invalid physical parameters and time steps are rejected",
+      "passed": true,
+      "detail": "R <= 0, C <= 0, Q_int < 0, eta outside (0, 1], P_h < 0, power limit > rated power, dt <= 0 and dt >= 2*R*C all raised ValueError."
+    },
+    {
+      "id": "heat_transfer_direction",
+      "name": "Envelope heat transfer has the correct sign",
+      "passed": true,
+      "detail": "Q_out = (T_o - T_i)/R = -1000.0 W when T_o is 10 K below T_i (negative = heat loss) and 1000.0 W when T_o is 10 K above T_i."
+    },
+    {
+      "id": "heating_raises_temperature",
+      "name": "Heating raises the indoor temperature",
+      "passed": true,
+      "detail": "With T_o = T_i and Q_h = eta*P_h = 1900.0 W, one 60 s step raised T_i by 0.022800 K (expected dt*Q_h/C = 0.022800 K)."
+    },
+    {
+      "id": "cooling_lowers_temperature",
+      "name": "Heater OFF with colder outdoors lowers the indoor temperature",
+      "passed": true,
+      "detail": "With Q_h = 0 and T_o = T_i - 10 K, one 60 s step changed T_i by -0.012000 K (expected -0.012000 K)."
+    },
+    {
+      "id": "equilibrium_heater_off",
+      "name": "Equilibrium temperature with heater OFF",
+      "passed": true,
+      "detail": "T_eq(OFF) = T_o + R*Q_int = 5.0000 °C at T_o = 5.0 °C; a room initialised at T_eq drifted 0.00e+00 K over 60 steps."
+    },
+    {
+      "id": "equilibrium_heater_on",
+      "name": "Equilibrium temperature with heater ON",
+      "passed": true,
+      "detail": "T_eq(ON) = T_o + R*(eta*P_h + Q_int) = 24.0000 °C at T_o = 5.0 °C; a room initialised at T_eq drifted 0.00e+00 K over 60 steps."
+    },
+    {
+      "id": "time_constant_response",
+      "name": "Thermal time constant and 63.2 % step response",
+      "passed": true,
+      "detail": "tau = R*C = 50000.0 s; the analytical solution keeps 36.79 % of the initial deviation from equilibrium after one time constant (e^-1 = 36.79 %)."
+    }
+  ],
+  "analytical_comparison": {
+    "reference_outdoor_temperature_c": 5.0,
+    "duration_hours": 24.0,
+    "time_step_seconds": 60.0,
+    "tolerance_c": 0.05,
+    "initial_indoor_temperature_c": 18.0,
+    "equilibrium_heater_off_c": 5.0,
+    "equilibrium_heater_on_c": 24.0,
+    "time_constant_s": 50000.0,
+    "cases": [
+      {
+        "case": "heater_on",
+        "heater_on": true,
+        "delivered_thermal_power_w": 1900.0,
+        "analytical_final_temperature_c": 22.93416399842919,
+        "numerical_final_temperature_c": 22.935269368457185,
+        "absolute_error_c": 0.0011053700279930467,
+        "relative_error_percent": 0.00481975287204171,
+        "within_tolerance": true,
+        "passed": true,
+        "note": null
+      },
+      {
+        "case": "heater_off",
+        "heater_on": false,
+        "delivered_thermal_power_w": 0.0,
+        "analytical_final_temperature_c": 7.309311336736754,
+        "numerical_final_temperature_c": 7.306916368342715,
+        "absolute_error_c": 0.0023949683940394095,
+        "relative_error_percent": 0.03276599235829848,
+        "within_tolerance": true,
+        "passed": true,
+        "note": null
+      }
+    ],
+    "passed": true
+  },
+  "time_step_sensitivity": {
+    "reference_outdoor_temperature_c": 5.0,
+    "duration_hours": 24.0,
+    "tolerance_c": 0.05,
+    "steps": [
+      {
+        "time_step_seconds": 60.0,
+        "stable": true,
+        "cases": {
+          "heater_on": {
+            "numerical_final_temperature_c": 22.935269368457185,
+            "analytical_final_temperature_c": 22.93416399842919,
+            "absolute_error_c": 0.0011053700279930467,
+            "relative_error_percent": 0.00481975287204171,
+            "within_tolerance": true,
+            "note": null
+          },
+          "heater_off": {
+            "numerical_final_temperature_c": 7.306916368342715,
+            "analytical_final_temperature_c": 7.309311336736754,
+            "absolute_error_c": 0.0023949683940394095,
+            "relative_error_percent": 0.03276599235829848,
+            "within_tolerance": true,
+            "note": null
+          }
+        }
+      },
+      {
+        "time_step_seconds": 30.0,
+        "stable": true,
+        "cases": {
+          "heater_on": {
+            "numerical_final_temperature_c": 22.934716605618178,
+            "analytical_final_temperature_c": 22.93416399842919,
+            "absolute_error_c": 0.0005526071889860873,
+            "relative_error_percent": 0.002409537095068896,
+            "within_tolerance": true,
+            "note": null
+          },
+          "heater_off": {
+            "numerical_final_temperature_c": 7.30811402116063,
+            "analytical_final_temperature_c": 7.309311336736754,
+            "absolute_error_c": 0.001197315576123792,
+            "relative_error_percent": 0.01638068924641448,
+            "within_tolerance": true,
+            "note": null
+          }
+        }
+      },
+      {
+        "time_step_seconds": 10.0,
+        "stable": true,
+        "cases": {
+          "heater_on": {
+            "numerical_final_temperature_c": 22.93434818353467,
+            "analytical_final_temperature_c": 22.93416399842919,
+            "absolute_error_c": 0.00018418510547846267,
+            "relative_error_percent": 0.0008031036382711744,
+            "within_tolerance": true,
+            "note": null
+          },
+          "heater_off": {
+            "numerical_final_temperature_c": 7.308912269008314,
+            "analytical_final_temperature_c": 7.309311336736754,
+            "absolute_error_c": 0.0003990677284404498,
+            "relative_error_percent": 0.005459717202559521,
+            "within_tolerance": true,
+            "note": null
+          }
+        }
+      }
+    ],
+    "errors_decrease_as_step_shrinks": true,
+    "convergence_by_case": {
+      "heater_on": true,
+      "heater_off": true
+    },
+    "all_within_tolerance": true,
+    "passed": true
+  },
+  "summary_counts": {
+    "physical_checks_passed": 7,
+    "physical_checks_total": 7,
+    "analytical_cases_passed": 2,
+    "analytical_cases_total": 2,
+    "time_step_sensitivity_passed": true
+  }
+}

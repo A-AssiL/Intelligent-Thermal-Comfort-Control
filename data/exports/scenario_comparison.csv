@@ -1,0 +1,5 @@
+﻿id,name,duration_hours,time_step_seconds,outdoor_profile,outdoor_mean_c,preheat_lead_time_minutes,baseline_energy_kwh,alternative_energy_kwh,energy_saving_percent,baseline_comfort_percent,alternative_comfort_percent,comfort_difference_pp,verdict,baseline_heater_on_hours,alternative_heater_on_hours,baseline_activations,alternative_activations,alternative_unreachable_steps
+default_24h,Default winter day (24 h),24,60,daily_sine,5,360,43.733333,40,8.536585,74.583333,75,0.416667,energy_saved_comfort_improved,21.866667,20,2,2,1
+constant_outdoor_5c,Constant outdoor 5 °C (24 h),24,60,constant,5,360,44.5,40,10.11236,99.375,80.208333,-19.166667,energy_saved_comfort_degraded,22.25,20,2,2,0
+cold_snap,Cold snap (24 h),24,60,daily_sine,0,360,48,44,8.333333,0,0,0,energy_saved_comfort_unchanged,24,22,1,1,601
+mild_day,Mild day (24 h),24,60,daily_sine,9,360,32.5,30,7.692308,99.583333,99.583333,0,energy_saved_comfort_unchanged,16.25,15,4,3,0

@@ -1,0 +1,8 @@
+﻿id,name,duration_hours,preheat_lead_time_minutes,baseline_energy_kwh,alternative_energy_kwh,energy_saving_percent,baseline_comfort_percent,alternative_comfort_percent,comfort_difference_pp,baseline_heater_on_hours,alternative_heater_on_hours,baseline_activations,alternative_activations,alternative_unreachable_steps,verdict
+preheat_lead_60,Preheat lead 60 min,24,60,43.733333,33.3,23.856707,74.583333,2.708333,-71.875,21.866667,16.65,2,5,1,energy_saved_comfort_degraded
+preheat_lead_120,Preheat lead 120 min,24,120,43.733333,34.566667,20.960366,74.583333,21.875,-52.708333,21.866667,17.283333,2,4,1,energy_saved_comfort_degraded
+preheat_lead_240,Preheat lead 240 min,24,240,43.733333,37.566667,14.10061,74.583333,67.083333,-7.5,21.866667,18.783333,2,2,1,energy_saved_comfort_degraded
+preheat_lead_360,Preheat lead 360 min,24,360,43.733333,40,8.536585,74.583333,75,0.416667,21.866667,20,2,2,1,energy_saved_comfort_improved
+preheat_lead_480,Preheat lead 480 min,24,480,43.733333,40.4,7.621951,74.583333,74.166667,-0.416667,21.866667,20.2,2,4,1,energy_saved_comfort_degraded
+preheat_lead_600,Preheat lead 600 min,24,600,43.733333,40.4,7.621951,74.583333,74.166667,-0.416667,21.866667,20.2,2,4,1,energy_saved_comfort_degraded
+preheat_lead_720,Preheat lead 720 min,24,720,43.733333,40.4,7.621951,74.583333,74.166667,-0.416667,21.866667,20.2,2,4,1,energy_saved_comfort_degraded

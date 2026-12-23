@@ -1,0 +1,105 @@
+services:
+  project-audit:
+    image: python:3.12-slim
+    container_name: thermal-comfort-audit
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+    entrypoint: ["/bin/sh", "-lc"]
+    command:
+      - |
+        set +e
+        FAIL=0
+
+        echo "=================================================="
+        echo " THERMAL COMFORT PROJECT - AUTOMATED AUDIT"
+        echo "=================================================="
+
+        echo ""
+        echo "[1/8] Python version"
+        python --version || FAIL=1
+
+        echo ""
+        echo "[2/8] Project structure"
+        ls -la
+        echo "--- Python files ---"
+        find . -type f -name "*.py" \
+          -not -path "./.git/*" \
+          -not -path "./.venv/*" \
+          -not -path "./venv/*" \
+          -not -path "./node_modules/*" \
+          | sort | head -200
+
+        echo ""
+        echo "[3/8] Install project dependencies"
+        if [ -f requirements.txt ]; then
+          python -m pip install --no-cache-dir -r requirements.txt || FAIL=1
+        else
+          echo "WARNING: requirements.txt not found."
+        fi
+
+        echo ""
+        echo "[4/8] Install audit tools"
+        python -m pip install --no-cache-dir pytest pytest-cov ruff || FAIL=1
+
+        echo ""
+        echo "[5/8] Compile Python files"
+        python -m compileall -q . \
+          -x '(^|/)(.git|.venv|venv|__pycache__|node_modules)/' \
+          || FAIL=1
+
+        echo ""
+        echo "[6/8] Run automated tests"
+        if find . -type f \( -name "test_*.py" -o -name "*_test.py" \) \
+          -not -path "./.git/*" \
+          -not -path "./.venv/*" \
+          -not -path "./venv/*" \
+          -not -path "./node_modules/*" | grep -q .; then
+          python -m pytest -v --tb=short
+          TEST_STATUS=$$?
+          if [ "$$TEST_STATUS" -ne 0 ]; then FAIL=1; fi
+        else
+          echo "WARNING: No Python test files found."
+        fi
+
+        echo ""
+        echo "[7/8] Ruff code-quality check"
+        ruff check . \
+          --exclude .git,.venv,venv,__pycache__,node_modules \
+          --output-format concise
+        RUFF_STATUS=$$?
+        if [ "$$RUFF_STATUS" -ne 0 ]; then
+          echo "Ruff reported issues. Review them; this is not necessarily a runtime failure."
+        fi
+
+        echo ""
+        echo "[8/8] Run known thermal-model scripts if present"
+        if [ -f scripts/run_model.py ]; then
+          echo "--- scripts/run_model.py ---"
+          python scripts/run_model.py || FAIL=1
+        else
+          echo "SKIP: scripts/run_model.py not found."
+        fi
+
+        if [ -f scripts/check_numerical_step.py ]; then
+          echo "--- scripts/check_numerical_step.py ---"
+          python scripts/check_numerical_step.py || FAIL=1
+        else
+          echo "SKIP: scripts/check_numerical_step.py not found."
+        fi
+
+        echo ""
+        echo "=================================================="
+        if [ "$$FAIL" -eq 0 ]; then
+          echo " AUDIT COMMANDS FINISHED"
+          echo " Review warnings and test output above."
+        else
+          echo " AUDIT FINISHED WITH FAILURES"
+          echo " Review the first error above and fix it."
+        fi
+        echo "=================================================="
+
+        exit "$$FAIL"

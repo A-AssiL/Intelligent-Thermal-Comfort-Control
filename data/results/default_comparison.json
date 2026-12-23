@@ -1,0 +1,280 @@
+{
+  "config": {
+    "physical": {
+      "initial_indoor_temperature_c": 18.0,
+      "thermal_resistance_k_per_w": 0.01,
+      "thermal_capacitance_j_per_k": 5000000.0,
+      "heater_power_w": 2000.0,
+      "heater_efficiency": 0.95,
+      "internal_heat_gains_w": 0.0
+    },
+    "simulation": {
+      "duration_hours": 24.0,
+      "time_step_seconds": 60.0,
+      "outdoor_temperature": {
+        "profile": "daily_sine",
+        "constant_temperature_c": 5.0,
+        "mean_temperature_c": 5.0,
+        "amplitude_c": 3.0,
+        "peak_hour": 15.0
+      },
+      "occupancy_schedule": [
+        {
+          "start": "07:00",
+          "end": "09:00"
+        },
+        {
+          "start": "17:00",
+          "end": "23:00"
+        }
+      ],
+      "sensor": {
+        "noise_std_c": 0.0,
+        "bias_c": 0.0,
+        "seed": 42
+      }
+    },
+    "comfort": {
+      "lower_c": 20.0,
+      "upper_c": 22.0
+    },
+    "controllers": {
+      "minimum_switch_interval_s": 300.0,
+      "thermostat": {
+        "setpoint_c": 21.0,
+        "lower_threshold_c": 20.0,
+        "upper_threshold_c": 22.0
+      },
+      "occupancy_aware": {
+        "occupied_setpoint_c": 21.0,
+        "setback_setpoint_c": 17.0,
+        "occupied_hysteresis_band_c": 1.0,
+        "unoccupied_hysteresis_band_c": 0.5,
+        "preheat_lead_time_minutes": 360.0
+      }
+    }
+  },
+  "conditions": {
+    "initial_indoor_temperature_c": 18.0,
+    "outdoor_temperature": {
+      "profile": "daily_sine",
+      "constant_temperature_c": 5.0,
+      "mean_temperature_c": 5.0,
+      "amplitude_c": 3.0,
+      "peak_hour": 15.0
+    },
+    "occupancy_schedule": [
+      {
+        "start": "07:00",
+        "end": "09:00"
+      },
+      {
+        "start": "17:00",
+        "end": "23:00"
+      }
+    ],
+    "duration_hours": 24.0,
+    "time_step_seconds": 60.0,
+    "sensor": {
+      "noise_std_c": 0.0,
+      "bias_c": 0.0,
+      "seed": 42
+    },
+    "comfort_band_c": {
+      "lower_c": 20.0,
+      "upper_c": 22.0
+    }
+  },
+  "identical_conditions": {
+    "all_identical": true,
+    "checks": {
+      "same_initial_indoor_temperature": true,
+      "same_outdoor_temperature_series": true,
+      "same_occupancy_series": true,
+      "same_time_grid": true,
+      "same_step_durations": true
+    }
+  },
+  "energy_comparison": {
+    "baseline_controller": "thermostat",
+    "alternative_controller": "occupancy_aware",
+    "baseline_energy_kwh": 43.733333333333334,
+    "alternative_energy_kwh": 40.0,
+    "energy_difference_kwh": 3.7333333333333343,
+    "energy_saving_percent": 8.53658536585366,
+    "baseline_thermal_energy_kwh": 41.54666666666667,
+    "alternative_thermal_energy_kwh": 38.0,
+    "outcome": "saving"
+  },
+  "comfort_comparison": {
+    "comfort_lower_c": 20.0,
+    "comfort_upper_c": 22.0,
+    "baseline_occupied_comfort_percent": 74.58333333333333,
+    "alternative_occupied_comfort_percent": 75.0,
+    "comfort_difference_percentage_points": 0.4166666666666714,
+    "baseline_discomfort_seconds": 7320.0,
+    "alternative_discomfort_seconds": 7200.0,
+    "discomfort_difference_seconds": -120.0,
+    "baseline_degree_hours_below": 0.7717183240156289,
+    "alternative_degree_hours_below": 2.3690041342649213,
+    "degree_hours_below_difference": 1.5972858102492924,
+    "baseline_degree_hours_above": 0.0,
+    "alternative_degree_hours_above": 0.0,
+    "degree_hours_above_difference": 0.0,
+    "baseline_max_comfort_deviation_c": 0.6317890095777443,
+    "alternative_max_comfort_deviation_c": 1.4889627454488092,
+    "outcome": "improved"
+  },
+  "other_comparisons": {
+    "average_indoor_temperature_c": {
+      "baseline": 20.21539809093352,
+      "alternative": 19.277697234550644,
+      "difference": -0.9377008563828753
+    },
+    "min_indoor_temperature_c": {
+      "baseline": 18.0,
+      "alternative": 16.93149113804709,
+      "difference": -1.0685088619529104
+    },
+    "max_indoor_temperature_c": {
+      "baseline": 22.00339733435782,
+      "alternative": 21.996001263382787,
+      "difference": -0.007396070975033808
+    },
+    "indoor_temperature_std_c": {
+      "baseline": 1.1462517126724125,
+      "alternative": 1.6220001019908155,
+      "difference": 0.4757483893184029
+    },
+    "final_indoor_temperature_c": {
+      "baseline": 21.621392098866863,
+      "alternative": 20.688139178696513,
+      "difference": -0.9332529201703501
+    },
+    "heater_on_hours": {
+      "baseline": 21.866666666666667,
+      "alternative": 20.0,
+      "difference": -1.8666666666666671
+    },
+    "heater_activation_count": {
+      "baseline": 2.0,
+      "alternative": 2.0,
+      "difference": 0.0
+    },
+    "heater_duty_cycle_percent": {
+      "baseline": 91.11111111111111,
+      "alternative": 83.33333333333334,
+      "difference": -7.7777777777777715
+    },
+    "occupied_discomfort_hours": {
+      "baseline": 2.033333333333333,
+      "alternative": 2.0,
+      "difference": -0.033333333333333215
+    },
+    "occupied_degree_hours_below": {
+      "baseline": 0.7717183240156289,
+      "alternative": 2.3690041342649213,
+      "difference": 1.5972858102492924
+    },
+    "occupied_degree_hours_above": {
+      "baseline": 0.0,
+      "alternative": 0.0,
+      "difference": 0.0
+    }
+  },
+  "summary": {
+    "verdict": "energy_saved_comfort_improved",
+    "energy_statement": "The occupancy-aware controller used 3.733 kWh (8.5 %) less electrical energy than the conventional thermostat.",
+    "comfort_statement": "Occupied comfort improved by 0.4 percentage points: 75.0 % of occupied time was inside the 20-22 °C band versus 74.6 % for the conventional thermostat.",
+    "overall_statement": "The occupancy-aware controller used 3.733 kWh (8.5 %) less electrical energy than the conventional thermostat. Occupied comfort improved by 0.4 percentage points: 75.0 % of occupied time was inside the 20-22 °C band versus 74.6 % for the conventional thermostat.",
+    "notes": [
+      "Primary energy metric: electrical input energy of the heater (kWh).",
+      "Comfort is evaluated on the actual indoor temperature during occupied periods only (20-22 °C band).",
+      "The comparison is only valid because both controllers ran on identical plant, weather, occupancy, duration, time step and sensor settings.",
+      "Lower energy consumption alone is not reported as an overall improvement."
+    ]
+  },
+  "baseline": {
+    "controller": "thermostat",
+    "controller_name": "Conventional thermostat with hysteresis",
+    "controller_parameters": {
+      "setpoint_c": 21.0,
+      "lower_threshold_c": 20.0,
+      "upper_threshold_c": 22.0
+    },
+    "metrics": {
+      "steps": 1440,
+      "simulated_duration_seconds": 86400.0,
+      "final_indoor_temperature_c": 21.621392098866863,
+      "average_indoor_temperature_c": 20.21539809093352,
+      "min_indoor_temperature_c": 18.0,
+      "max_indoor_temperature_c": 22.00339733435782,
+      "indoor_temperature_std_c": 1.1462517126724125,
+      "total_electrical_energy_kwh": 43.733333333333334,
+      "total_thermal_energy_delivered_kwh": 41.54666666666667,
+      "heater_on_seconds": 78720.0,
+      "heater_on_hours": 21.866666666666667,
+      "heater_duty_cycle_percent": 91.11111111111111,
+      "heater_activation_count": 2,
+      "heater_activations_per_hour": 0.08333333333333333,
+      "occupied_seconds": 28800.0,
+      "occupied_hours": 8.0,
+      "occupied_comfort_percent": 74.58333333333333,
+      "occupied_discomfort_seconds": 7320.0,
+      "occupied_discomfort_hours": 2.033333333333333,
+      "occupied_degree_hours_below": 0.7717183240156289,
+      "occupied_degree_hours_above": 0.0,
+      "max_occupied_comfort_deviation_c": 0.6317890095777443,
+      "comfort_lower_c": 20.0,
+      "comfort_upper_c": 22.0,
+      "unreachable_target_steps": 0,
+      "controller": "thermostat",
+      "controller_name": "Conventional thermostat with hysteresis"
+    },
+    "final_indoor_temperature_c": 21.621392098866863,
+    "steps": 1440
+  },
+  "alternative": {
+    "controller": "occupancy_aware",
+    "controller_name": "Occupancy-aware intelligent controller",
+    "controller_parameters": {
+      "occupied_setpoint_c": 21.0,
+      "setback_setpoint_c": 17.0,
+      "occupied_hysteresis_band_c": 1.0,
+      "unoccupied_hysteresis_band_c": 0.5,
+      "preheat_lead_time_minutes": 360.0
+    },
+    "metrics": {
+      "steps": 1440,
+      "simulated_duration_seconds": 86400.0,
+      "final_indoor_temperature_c": 20.688139178696513,
+      "average_indoor_temperature_c": 19.277697234550644,
+      "min_indoor_temperature_c": 16.93149113804709,
+      "max_indoor_temperature_c": 21.996001263382787,
+      "indoor_temperature_std_c": 1.6220001019908155,
+      "total_electrical_energy_kwh": 40.0,
+      "total_thermal_energy_delivered_kwh": 38.0,
+      "heater_on_seconds": 72000.0,
+      "heater_on_hours": 20.0,
+      "heater_duty_cycle_percent": 83.33333333333334,
+      "heater_activation_count": 2,
+      "heater_activations_per_hour": 0.08333333333333333,
+      "occupied_seconds": 28800.0,
+      "occupied_hours": 8.0,
+      "occupied_comfort_percent": 75.0,
+      "occupied_discomfort_seconds": 7200.0,
+      "occupied_discomfort_hours": 2.0,
+      "occupied_degree_hours_below": 2.3690041342649213,
+      "occupied_degree_hours_above": 0.0,
+      "max_occupied_comfort_deviation_c": 1.4889627454488092,
+      "comfort_lower_c": 20.0,
+      "comfort_upper_c": 22.0,
+      "unreachable_target_steps": 1,
+      "controller": "occupancy_aware",
+      "controller_name": "Occupancy-aware intelligent controller"
+    },
+    "final_indoor_temperature_c": 20.688139178696513,
+    "steps": 1440
+  },
+  "generated_at": "2026-12-22 23:56:18 UTC"
+}

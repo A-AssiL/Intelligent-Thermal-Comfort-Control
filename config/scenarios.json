@@ -1,0 +1,49 @@
+{
+  "scenarios": [
+    {
+      "id": "default_24h",
+      "name": "Default winter day (24 h)",
+      "description": "Reference experiment: sinusoidal outdoor temperature (5 °C mean, +/-3 °C, peak at 15:00), occupied 07:00-09:00 and 17:00-23:00, zero sensor noise.",
+      "overrides": {}
+    },
+    {
+      "id": "constant_outdoor_5c",
+      "name": "Constant outdoor 5 °C (24 h)",
+      "description": "Constant 5 °C outdoor temperature for analytical cross-checks and steady-drive comparisons.",
+      "overrides": {
+        "simulation": {
+          "outdoor_temperature": {
+            "profile": "constant",
+            "constant_temperature_c": 5.0
+          }
+        }
+      }
+    },
+    {
+      "id": "cold_snap",
+      "name": "Cold snap (24 h)",
+      "description": "Colder winter day: outdoor mean 0 °C with +/-4 °C daily swing. Maximum heating equilibrium falls below the 21 °C target on average.",
+      "overrides": {
+        "simulation": {
+          "outdoor_temperature": {
+            "mean_temperature_c": 0.0,
+            "amplitude_c": 4.0
+          }
+        }
+      }
+    },
+    {
+      "id": "mild_day",
+      "name": "Mild day (24 h)",
+      "description": "Milder winter day: outdoor mean 9 °C with +/-3 °C daily swing.",
+      "overrides": {
+        "simulation": {
+          "outdoor_temperature": {
+            "mean_temperature_c": 9.0,
+            "amplitude_c": 3.0
+          }
+        }
+      }
+    }
+  ]
+}
