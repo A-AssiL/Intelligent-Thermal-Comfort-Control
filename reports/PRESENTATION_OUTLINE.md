@@ -53,7 +53,7 @@ If you must cut to **8 minutes**: drop slides 3 and 8, shorten 10 to the lead-ti
 ### Slide 3 — What was built (1:00)
 
 - **On the slide:** a simple layered diagram: `Browser (vanilla JS + SVG, 9 pages, live SVG scene)` → `FastAPI on 127.0.0.1:8000` → `Simulation engine: room · sensor · heater · outdoor/occupancy · controllers · metrics · validation/robustness`. Add `02-configuration.png` as a small inset.
-- **Say:** "The backend is Python with FastAPI and Pydantic. The plant, sensor, heater, weather, occupancy and controllers are separate modules — controllers only ever receive the measured temperature and only return a binary heater command. The dashboard is pure HTML, CSS and JavaScript with hand-built SVG charts, no frameworks and no external CDNs, and it runs entirely from the same local server. The whole result set is reproducible with scripts and 145 automated tests."
+- **Say:** "The backend is Python with FastAPI and Pydantic. The plant, sensor, heater, weather, occupancy and controllers are separate modules — controllers only ever receive the measured temperature and only return a binary heater command. The dashboard is pure HTML, CSS and JavaScript with hand-built SVG charts, no frameworks and no external CDNs, and it runs entirely from the same local server. The whole result set is reproducible with scripts and 146 automated tests."
 - **If asked about no-framework choice:** "The project brief required vanilla JS and SVG; it also removes build tooling and any CDN dependency, and the audit confirmed zero console errors and zero duplicate requests."
 
 ### Slide 4 — Thermal model and validation (1:15)
@@ -126,7 +126,7 @@ If you must cut to **8 minutes**: drop slides 3 and 8, shorten 10 to the lead-ti
 - **On the slide:** four compact blocks.
   1. **Lead time (60–720 min):** 60 → 23.9 % saving but 2.7 % comfort (−71.9 pp); 120 → −52.7 pp; 240 → −7.5 pp; **360 → +0.42 pp (the only improving lead)**; 480/600/720 identical plateau at 7.62 % saving, −0.42 pp.
   2. **Horizon:** 48 h saving 9.0 %, comfort equal (87.08 both); 72 h −8.26 pp; 168 h −18.01 pp. "The ≈9 % saving is stable, the comfort gain is not."
-  3. **Sensor noise (seed 42):** comfort unaffected at σ = 0.2 / 0.5 °C, switching rises 2 → 3 → 13 (thermostat) and 2 → 3 → 11 (smart).
+  3. **Sensor noise (seed 42):** comfort unaffected at σ = 0.2 / 0.5 °C, switching rises 2 → 3 → 11 (thermostat) and 2 → 3 → 8 (smart).
   4. **Power limit (100/75/50/35 %):** all limits respected; equilibrium 24.0 / 19.25 / 14.50 / 11.65 °C; from 75 % down comfort is 0 % for both — physical, not a bug; smart flags 623 / 960 / 960 unreachable pre-heat steps.
 - **Visual:** `reports/screenshots/07-robustness.png`.
 - **Say:** "Four stress tests. Lead time: 360 is the only tested lead that improves comfort; longer is not better either because at 480 minutes the 07:00 occupancy is already inside the pre-heat window at midnight, so pre-heating latches at t = 0 and the runs become identical. Horizon: the roughly 9 % saving persists across days but the comfort benefit reverses from 72 hours. Noise: comfort is robust, but switching activity jumps — a practical concern for a real relay or heat pump. Power: below 75 % the heater cannot physically reach the comfort band at 5 degrees mean outdoor; the controller correctly recognises the target as unreachable and reports it rather than pretending."
@@ -134,7 +134,7 @@ If you must cut to **8 minutes**: drop slides 3 and 8, shorten 10 to the lead-ti
 
 ### Slide 11 — Validation, tests and delivered software (0:45)
 
-- **On the slide:** 145 tests passed; 7/7 physical; 2/2 analytical; live server checks (all endpoints 200, 422 without tracebacks, CORS local-only, Swagger at `/docs`); dashboard audit (nine pages, real-series live scene, exports, no duplicate boot runs, browser console 0 errors in the tested run, mobile layout).
+- **On the slide:** 146 tests passed; 7/7 physical; 2/2 analytical; live server checks (all endpoints 200, 422 without tracebacks, CORS local-only, Swagger at `/docs`); dashboard audit (nine sections, real-series live scene, exports, no duplicate boot runs, browser console 0 errors in the tested run, mobile layout).
 - **Visual:** `06-validation.png` or `08-results.png`.
 - **Say:** "Everything in the talk is backed by automated tests and reproducible scripts: two commands regenerate all JSON results, nine export files and the results tables. The dashboard exports the same data from the browser, including UTF-8 CSVs and a Markdown summary. Failure paths are tested too: zero heater power fails validation, a coarse timestep fails the analytical tolerance, zero baseline gives no saving percentage, and invalid requests never leak a traceback."
 
@@ -143,18 +143,18 @@ If you must cut to **8 minutes**: drop slides 3 and 8, shorten 10 to the lead-ti
 - **On the slide:**
   - Fixed pre-heat lead assumes constant weather → use a forecast or online heat-up estimate.
   - Rule set tuned to one day → adaptive lead, re-check during pre-heat, learned building time constant.
-  - Ideal heater: no cycling losses, no minimum ON/OFF time, no valve/heat-pump dynamics.
+  - Ideal heater: no cycling losses or valve/heat-pump dynamics; controllers enforce the shared 300 s minimum switching interval.
   - Comfort band is a proxy (no humidity, clothing, radiant temperature, air movement).
   - Comfort % ignores severity → always read with degree-hours and max deviation.
   - Validation is open-loop at 5 °C; no physical test rig.
-- **Say:** "The main engineering gap is not the simulation — it is that the pre-heat lead is open-loop and tuned. A deployable version would estimate the heat-up time online from observed temperatures and re-evaluate it during pre-heating, and model minimum on/off times and cycling losses. The model also treats comfort as a temperature band only."
+- **Say:** "The main engineering gap is not the simulation — it is that the pre-heat lead is open-loop and tuned. A deployable version would estimate the heat-up time online from observed temperatures and re-evaluate it during pre-heating. The model already applies the shared 300-second minimum switching interval, and comfort is represented as a temperature band."
 
 ### Slide 13 — Conclusion (0:15)
 
 - **On the slide:** three bullets:
   1. Validated single-zone model + two controllers + honest comparison: **8.54 % saving, +0.42 pp comfort** in the default 24 h day.
   2. The advantage is conditional: −19.17 pp comfort at constant 5 °C; worse comfort at 72–168 h, short leads, and power ≤ 75 %.
-  3. Reproducible by design: 145 tests, report scripts and exports — every number in this talk can be regenerated.
+  3. Reproducible by design: 146 tests, report scripts and exports — every number in this talk can be regenerated.
 - **Say:** "Energy-aware pre-heating is promising, but a fixed-lead rule is not a general solution. The test bench makes that easy to see and hard to hide." Then invite questions / hand over to the demo.
 
 ---

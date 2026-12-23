@@ -9,7 +9,7 @@ This guide walks through every part of the dashboard and the common workflows. S
 1. Start the backend (see README):
 
    ```powershell
-   cd "C:\Users\assil\Desktop\home auto"
+   Open PowerShell in the project folder.
    .\.venv\Scripts\python.exe -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
    ```
 
@@ -168,16 +168,15 @@ At the top: **4 KPI tiles** (Heater power limits respected — Yes/No across the
 
 The page also reports the saved 72 h power-fault run. The 50 % fault lasts from
 30 h to 42 h. Fresh results are thermostat comfort 91.1111 % → 69.5833 % with
-4.0167 h recovery and smart comfort 82.8472 % → 49.9306 % with 23.0000 h recovery.
+4.0 h recovery and smart comfort 82.8472 % → 49.9306 %. The smart controller first reaches
+20 °C after 21.6 h and first reaches 20 °C while occupied after 23.0 h.
 The smart fault run has 543 unreachable preheat steps. Links open the JSON summary,
 CSV series and PNG plot. The controller assumes it knows the reduced power limit.
 
-The CSV-verified smart recovery value is **23.0 h after restoration**:
-the first faulty-run CSV row that is both occupied and at least 20.0 °C occurs at
-65.0 h, so `65.0 - 42.0 = 23.0 h`. An earlier script/recovery calculation that
-reported **21.6333 h** searched the first faulty-run row at or above 20.0 °C
-without requiring occupancy. That row occurs at 63.6333 h. The 23.0 h value is the
-comfort-band recovery result because it uses the occupied-state requirement.
+The smart controller also first reaches at least 20.0 °C at 63.6333 h, or
+21.6333 h after restoration. The CSV-verified occupied-comfort recovery value is
+**23.0 h after restoration**: the first faulty-run CSV row that is both occupied
+and at least 20.0 °C occurs at 65.0 h, so `65.0 - 42.0 = 23.0 h`.
 
 ### 2.8 Results & export — Downloadable results and summary
 

@@ -888,7 +888,7 @@ def build_results_tables_markdown(payload: dict[str, Any]) -> str:
     out.append("")
     out.append(
         "Reading: comfort of both controllers is essentially insensitive to the tested noise levels, but switching activity grows "
-        "strongly with noise (thermostat 2 → 3 → 13 activations; occupancy-aware 2 → 3 → 11). The energy figures at non-zero noise are "
+        "strongly with noise (thermostat 2 → 3 → 11 activations; occupancy-aware 2 → 3 → 8). The energy figures at non-zero noise are "
         "not directly comparable with the noise-free run because the controller reacts to different (noisy) measurements; the "
         "comparison that matters is that neither controller loses occupied comfort."
     )

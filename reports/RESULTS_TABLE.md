@@ -116,7 +116,7 @@ Fixed seed 42, constant bias 0.00 °C. Noise changes only the measured temperatu
 | Large noise (sigma = 0.5 °C) | 0.50 | Conventional thermostat | 42.167 | -1.567 | 75.00 | +0.42 | 2.000 | 0.771 | 0.632 | 21.083 | 11 | +9 |
 | Large noise (sigma = 0.5 °C) | 0.50 | Occupancy-aware | 38.367 | -1.633 | 75.00 | 0.00 | 2.000 | 2.126 | 1.358 | 19.183 | 8 | +6 |
 
-Reading: comfort of both controllers is essentially insensitive to the tested noise levels, but switching activity grows strongly with noise (thermostat 2 → 3 → 13 activations; occupancy-aware 2 → 3 → 11). The energy figures at non-zero noise are not directly comparable with the noise-free run because the controller reacts to different (noisy) measurements; the comparison that matters is that neither controller loses occupied comfort.
+Reading: comfort of both controllers is essentially insensitive to the tested noise levels, but switching activity grows strongly with noise (thermostat 2 → 3 → 11 activations; occupancy-aware 2 → 3 → 8). The energy figures at non-zero noise are not directly comparable with the noise-free run because the controller reacts to different (noisy) measurements; the comparison that matters is that neither controller loses occupied comfort.
 
 ## 7. Robustness — heater power limitation
 

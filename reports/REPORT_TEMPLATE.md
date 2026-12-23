@@ -12,13 +12,13 @@
 | Institution / course | [Institution, course] |
 | Submission date | [Date] |
 | Software version | 1.0.0 (local FastAPI backend + vanilla HTML/CSS/JS dashboard) |
-| Repository | `C:\Users\assil\Desktop\home auto` |
+| Repository | Open PowerShell in the project folder |
 
 ---
 
 ## Abstract
 
-Heating controls in small buildings are often occupancy-blind: a conventional thermostat holds a fixed setpoint day and night. This project investigates whether a simple **occupancy-aware rule-based controller** can save electrical energy without sacrificing occupied thermal comfort. A single-zone lumped-capacitance plant (`C·dTᵢ/dt = (Tₒ − Tᵢ)/R + η·P_h·u + Q_int`) is integrated with Forward Euler at Δt = 60 s, with physically separated room, sensor, heater, weather and occupancy components and two controllers behind a shared interface. The model is verified against the exact analytical solution (final-temperature error 0.0011 K heater ON and 0.0024 K heater OFF over 24 h at constant 5 °C, tolerance ±0.05 K; errors decrease monotonically as Δt shrinks from 60 s to 30 s to 10 s) and passes 7/7 executable physical checks and 145 automated tests.
+Heating controls in small buildings are often occupancy-blind: a conventional thermostat holds a fixed setpoint day and night. This project investigates whether a simple **occupancy-aware rule-based controller** can save electrical energy without sacrificing occupied thermal comfort. A single-zone lumped-capacitance plant (`C·dTᵢ/dt = (Tₒ − Tᵢ)/R + η·P_h·u + Q_int`) is integrated with Forward Euler at Δt = 60 s, with physically separated room, sensor, heater, weather and occupancy components and two controllers behind a shared interface. The model is verified against the exact analytical solution (final-temperature error 0.0011 K heater ON and 0.0024 K heater OFF over 24 h at constant 5 °C, tolerance ±0.05 K; errors decrease monotonically as Δt shrinks from 60 s to 30 s to 10 s) and passes 7/7 executable physical checks and 146 automated tests.
 
 In the default 24 h winter day (outdoor daily cosine, mean 5 °C, amplitude 3 K; occupancy 07:00–09:00 and 17:00–23:00; comfort band 20–22 °C), the occupancy-aware controller uses **40.000 kWh** of electricity versus **43.733 kWh** for the conventional thermostat, a saving of **3.733 kWh (8.54 %)**, while occupied comfort rises from **74.58 % to 75.00 % (+0.42 percentage points)**. The result is deliberately reported with its caveats: the comfort gain comes entirely from a single evening period and hides larger degree-hours and maximum deviation; the same controller **loses 19.17 percentage points of comfort** under constant 5 °C outdoor conditions despite saving 10.11 % energy; and under multi-day horizons or heater-power limitation the comfort advantage disappears or reverses. The project concludes that the occupancy-aware concept can reduce energy, but the tested fixed-lead rule is **not universally better** and the conditions under which it helps must be stated explicitly.
 
@@ -139,7 +139,7 @@ Errors are returned as structured JSON (HTTP 422 with `errors[]`, HTTP 400 for d
 
 ### 3.3 Frontend
 
-The dashboard is pure HTML5, CSS3 and vanilla JavaScript with a hand-built SVG chart renderer — no frameworks, no external CDNs, no mock data. It has nine pages: Home, How it works, Configuration, Live simulation, Comparison, Validation, Robustness and recovery, and Results. It loads the real experiment once on boot, renders data-driven SVG charts with axis labels, units, legends and hover tooltips, and exports per-step CSVs, a comparison CSV, a validation CSV, a robustness CSV and a Markdown summary (UTF-8 with BOM for CSV, matching the offline exports in `data/exports/`). The live scene updates the room, heater, occupant, heat-loss arrows and thermometer from the same real simulation series. Offline states and a 30 s health poll keep the UI honest when the backend is unavailable.
+The dashboard is pure HTML5, CSS3 and vanilla JavaScript with a hand-built SVG chart renderer — no frameworks, no external CDNs, no mock data. It has nine sections: Overview, How it works, Configuration, Controls, Live simulation, Comparison, Validation, Robustness, and Results & export. The sidebar has eight entries because Controls is shown within the nearby Configuration/Live workflow. It loads the real experiment once on boot, renders data-driven SVG charts with axis labels, units, legends and hover tooltips, and exports per-step CSVs, a comparison CSV, a validation CSV, a robustness CSV and a Markdown summary (UTF-8 with BOM for CSV, matching the offline exports in `data/exports/`). The live scene updates the room, heater, occupant, heat-loss arrows and thermometer from the same real simulation series. Offline states and a 30 s health poll keep the UI honest when the backend is unavailable.
 
 ### 3.4 Reproducible pipeline
 
@@ -147,7 +147,7 @@ The dashboard is pure HTML5, CSS3 and vanilla JavaScript with a hand-built SVG c
 | --- | --- |
 | `scripts/run_validation.py` | `data/results/*.json` (validation, robustness, default comparison, scenarios, lead-time sweep, duration sweep, summary) |
 | `scripts/generate_report_data.py` | `data/exports/*` (9 files), `data/results/report_data.json`, `reports/RESULTS_TABLE.md` |
-| `python -m pytest` | 145 automated tests |
+| `python -m pytest` | 146 automated tests |
 | `run_project.bat` | Creates `.venv` if needed, installs requirements, starts uvicorn on `127.0.0.1:8000`, opens the browser |
 
 ---
@@ -156,7 +156,18 @@ The dashboard is pure HTML5, CSS3 and vanilla JavaScript with a hand-built SVG c
 
 ### 4.1 Automated tests
 
-`145 passed, 1 warning` (the warning is a third-party Starlette/HTTPX deprecation notice). No test is skipped or deselected; no network access is required. Several tests deliberately break the plant or the request (zero heater power, too-coarse step, zero baseline energy, invalid JSON, unknown keys) and assert that the system reports the failure honestly instead of masking it.
+`146 passed, 1 warning` (the warning is a third-party Starlette/HTTPX deprecation notice). No test is skipped or deselected; no network access is required. Several tests deliberately break the plant or the request (zero heater power, too-coarse step, zero baseline energy, invalid JSON, unknown keys) and assert that the system reports the failure honestly instead of masking it.
+
+| Test file | Tests |
+| --- | ---: |
+| `backend/tests/test_thermal_model.py` | 24 |
+| `backend/tests/test_components.py` | 18 |
+| `backend/tests/test_controllers.py` | 24 |
+| `backend/tests/test_metrics.py` | 11 |
+| `backend/tests/test_simulation.py` | 15 |
+| `backend/tests/test_validation.py` | 13 |
+| `backend/tests/test_api.py` | 41 |
+| **Total** | **146** |
 
 ### 4.2 Physical checks (7 / 7 passed)
 
@@ -274,7 +285,7 @@ The saving is stable at roughly 9 %, but smart comfort is equal at 48 h and wors
 | Controller | Healthy comfort % | Fault comfort % | Recovery after power restore (h) | Fault unreachable steps |
 | --- | ---: | ---: | ---: | ---: |
 | Thermostat | 91.11 | 69.58 | 4.02 | 0 |
-| Occupancy-aware | 82.85 | 49.93 | 23.00 | 543 |
+| Occupancy-aware | 82.85 | 49.93 | 21.62 to first reach 20 °C; 23.00 while occupied | 543 |
 
 The CSV series and JSON summary are `data/results/recovery_test.csv` and `data/results/recovery_test.json`; the plot is `reports/recovery_test.png`. The fault is a power-limit change in the real simulation engine, not a duplicated plant implementation.
 
@@ -291,7 +302,7 @@ The CSV series and JSON summary are `data/results/recovery_test.csv` and `data/r
 | Large (σ = 0.5 °C) | Thermostat | 42.733 | 75.00 | 13 | 21.367 | 0.771 | 0.632 |
 | Large (σ = 0.5 °C) | Occupancy-aware | 38.467 | 75.00 | 11 | 19.233 | 1.987 | 1.284 |
 
-Occupied comfort is insensitive to the tested noise levels, but switching activity increases sharply: thermostat 2 → 3 → 13 activations, occupancy-aware 2 → 3 → 11. Energy at non-zero noise changes because the controller reacts to different (noisy) measurements and is not directly comparable to the noise-free case.
+Occupied comfort is insensitive to the tested noise levels, but switching activity increases sharply: thermostat 2 → 3 → 11 activations, occupancy-aware 2 → 3 → 8. Energy at non-zero noise changes because the controller reacts to different (noisy) measurements and is not directly comparable to the noise-free case.
 
 **Heater-power limitation** (nominal 2000 W, η = 0.95, mean outdoor 5 °C; limit applied to the physical heater and the controller's pre-heat estimate):
 
@@ -315,18 +326,18 @@ All 14 robustness runs respect the power limit. From 75 % downward the equilibri
 | Fixed pre-heat lead time assumes constant weather | Morning occupied period stays below 20 °C in the default scenario (both controllers); constant-5 °C scenario loses 19.17 pp comfort; short leads lose up to 71.88 pp; 360 min is the only lead tested that gives a comfort gain in the 24 h default |
 | Single-day tuning is not universal | 48 h comfort unchanged, 72 h −8.26 pp, 168 h −18.01 pp, while saving stays ≈9 %; in 168 h, days 3–7 retain roughly 25–26% below-band occupied time |
 | 168 h comfort decline | The first day is the initial thermal transient; the fixed 360 min rule then leaves repeated later occupied periods below 20 °C. Smart overall comfort is 77.74% with 12.47 occupied discomfort h; no behaviour change was made |
-| Recovery response | A 50% power fault reduces smart comfort from 82.85% to 49.93% and needs 23.00 h to return to the comfort lower limit after restoration; thermostat comfort is 91.11% → 69.58% and needs 4.02 h |
+| Recovery response | A 50% power fault reduces smart comfort from 82.85% to 49.93%. The smart controller first reaches 20 °C after 21.62 h and first reaches 20 °C while occupied after 23.00 h; thermostat comfort is 91.11% → 69.58% and reaches the lower limit after 4.02 h |
 | Heater power ≤ 75 % makes comfort physically unreachable | Equilibrium 19.25 / 14.50 / 11.65 °C; comfort 0 % for both controllers; smart flags 623/960/960 unreachable pre-heat steps |
-| Sensor noise increases switching | 2 → 3 → 13 (thermostat) and 2 → 3 → 11 (smart) activations at σ = 0.2 / 0.5 °C; comfort is unaffected |
+| Sensor noise increases switching | 2 → 3 → 11 (thermostat) and 2 → 3 → 8 (smart) activations at σ = 0.2 / 0.5 °C; comfort is unaffected |
 | Comfort percentage hides severity | Smart has +0.42 pp comfort but worse max deviation (1.489 vs 0.632 K) and degree-hours below band (2.369 vs 0.772 K·h) |
-| Model idealisations | Lumped single zone, ideal binary heater without cycling losses or minimum on/off times, Gaussian white sensor noise, deterministic weather/occupancy, comfort band as a proxy for thermal comfort |
+| Model idealisations | Lumped single zone, ideal binary heater with the shared 300 s minimum switching interval, Gaussian white sensor noise, deterministic weather/occupancy, comfort band as a proxy for thermal comfort |
 | Validation scope | Open-loop validation at constant outdoor 5 °C; closed-loop behaviour is verified by tests and scenario checks, not by a physical experiment |
 
 ---
 
 ## 7. Conclusion
 
-The project delivered a complete, reproducible test bench for occupancy-aware heating control: a physically consistent single-zone model verified against its exact analytical solution, a clean separation between plant, sensing, actuation and control, two controllers behind one interface, an honest comparison metric with an explicit degraded-comfort verdict, robustness and 72 h recovery studies, 145 automated tests and a dependency-free dashboard backed by a live FastAPI service. In the default 24 h winter day the occupancy-aware controller saves **8.54 % electrical energy (43.733 → 40.000 kWh)** with a small comfort gain (**74.58 % → 75.00 %**), but the same rules lose comfort under constant cold weather, longer horizons, shorter pre-heat leads and reduced heater power. The 168 h result is 77.74% smart comfort versus 95.74% baseline. The result is therefore a qualified one: **occupancy-aware pre-heating is promising, but a fixed-lead rule tuned to one day is not a general solution**, and future work could use earlier or adaptive pre-heat estimation (weather forecast, learned heat-up rate) with explicit comfort constraints. All numbers, tables and figures can be regenerated from a clean checkout with the documented commands.
+The project delivered a complete, reproducible test bench for occupancy-aware heating control: a physically consistent single-zone model verified against its exact analytical solution, a clean separation between plant, sensing, actuation and control, two controllers behind one interface, an honest comparison metric with an explicit degraded-comfort verdict, robustness and 72 h recovery studies, 146 automated tests and a dependency-free dashboard backed by a live FastAPI service. In the default 24 h winter day the occupancy-aware controller saves **8.54 % electrical energy (43.733 → 40.000 kWh)** with a small comfort gain (**74.58 % → 75.00 %**), but the same rules lose comfort under constant cold weather, longer horizons, shorter pre-heat leads and reduced heater power. The 168 h result is 77.74% smart comfort versus 95.74% baseline. The result is therefore a qualified one: **occupancy-aware pre-heating is promising, but a fixed-lead rule tuned to one day is not a general solution**, and future work could use earlier or adaptive pre-heat estimation (weather forecast, learned heat-up rate) with explicit comfort constraints. All numbers, tables and figures can be regenerated from a clean checkout with the documented commands.
 
 ---
 

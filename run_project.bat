@@ -22,7 +22,7 @@ if not exist ".venv\Scripts\python.exe" (
   echo [1/3] Virtual environment .venv already exists.
 )
 
-".venv\Scripts\python.exe" -c "import fastapi, uvicorn, pydantic, pytest, httpx" >nul 2>nul
+".venv\Scripts\python.exe" -c "import fastapi, uvicorn, pydantic, pytest, httpx, matplotlib" >nul 2>nul
 if errorlevel 1 (
   echo [2/3] Installing Python dependencies from backend\requirements.txt ...
   ".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -r backend\requirements.txt

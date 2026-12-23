@@ -18,7 +18,7 @@ Command (from the project root):
 .\.venv\Scripts\python.exe -X utf8 -m pytest
 ```
 
-**Fresh result: `145 passed, 1 warning`**. The warning is a third-party
+**Fresh result: `146 passed, 1 warning`**. The warning is a third-party
 Starlette/HTTPX deprecation warning from `fastapi.testclient`:
 `StarletteDeprecationWarning: Using httpx2 instead of httpx for TestClient`
 is not a project test failure.
@@ -36,7 +36,7 @@ is not a project test failure.
 | `backend/tests/test_simulation.py` | 15 | Default comparison headline values; identical-conditions checks all true; series length and keys; logged state at step start vs `final_indoor_temperature_c`; final partial step (non-multiple duration, exact simulated duration, energies weighted by partial step); single-controller runs; determinism with fixed seed; sensor noise changes measured but not the sensor-free baseline; `validate_time_step`; controller reset between runs |
 | `backend/tests/test_validation.py` | 13 | Physical checks all pass for defaults; physical checks fail honestly with zero heating power; analytical reference values (τ = 50 000 s, equilibria 5 / 24 °C, both cases within tolerance); time-step errors decrease; unstable step handled; full validation passes for defaults; analytical comparison fails honestly with a coarse step; full validation fails when a physical check fails; validation uses the supplied physical parameters; sensor-noise structure, values and reproducibility; power-limitation structure, limit enforcement, unreachable targets; full robustness structure |
 | `backend/tests/test_api.py` | 41 | `GET /health`, `/config`, `/scenarios` contracts; `POST /simulate` for both controllers, default body, invalid controller (422, no traceback); `POST /compare` default and custom config, series/metrics/summary; `/validate` and `/robustness` contracts; error shapes (missing body handling, malformed JSON, out-of-range values, cross-field violations, invalid schedule, unknown keys, unknown endpoint 404, safe stack for invalid config); no traceback ever in response text; CORS allowed local origins vs rejected non-local origin; static frontend served at `/`; `/docs` and `/openapi.json` available; response model validation prevents leaking unexpected fields |
-| **Total** | **145** | |
+| **Total** | **146** | |
 
 ### 1.2 Honesty tests (failure paths are tested, not assumed)
 
@@ -248,11 +248,9 @@ preheat estimate uses that same limit.
 The smart fault run has 543 unreachable preheat steps; the thermostat run has 0.
 
 Recovery was calculated from the faulty-run block of `recovery_test.csv`.
-The smart controller first reaches the 20.0 °C lower comfort limit while occupied
-at 65.0 h, 23.0 h after the 42 h restoration. The script's earlier 21.6333 h
-figure came from using the first actual-temperature value at or above 20.0 °C
-regardless of occupancy (63.6333 h). It therefore was not the occupied-comfort
-recovery value.
+The smart controller first reaches 20.0 °C at 63.6333 h, or 21.6333 h after
+restoration. It first reaches the lower comfort limit while occupied at 65.0 h,
+23.0 h after restoration.
 
 ## 7. API and static-serving verification
 
@@ -304,7 +302,7 @@ not added.
 ## 9. Reproducing everything
 
 ```powershell
-cd "C:\Users\assil\Desktop\home auto"
+Open PowerShell in the project folder.
 
 # 1. Automated tests
 .\.venv\Scripts\python.exe -X utf8 -m pytest
@@ -324,7 +322,7 @@ cd "C:\Users\assil\Desktop\home auto"
 .\.venv\Scripts\python.exe -X utf8 scripts\recovery_test.py
 ```
 
-Fresh rerun summary: test suite `145 passed, 1 warning`; validation status `passed`,
+Fresh rerun summary: test suite `146 passed, 1 warning`; validation status `passed`,
 physical `7/7`, analytical `2/2`, time-step `passed`, `errors_decrease: true`,
 `power_limits_respected: true`, default comparison `8.5366 %` saving,
 `+0.4167 pp` comfort, verdict `energy_saved_comfort_improved`.

@@ -65,7 +65,7 @@ Status key: **Done** = implemented and verified; **Done (with documented limitat
 | V3 | Time-step sensitivity 60 / 30 / 10 s with decreasing errors | `model_validation.py` time-step study + `engine.py::validate_time_step` | `test_validation.py`; actual errors ON 0.001105 → 0.000553 → 0.000184 K, OFF 0.002395 → 0.001197 → 0.000399 K; monotonic yes | Done |
 | V4 | Sensor-noise robustness: none / small / large, fixed seeds | `validation/robustness.py::run_sensor_noise_robustness` (σ = 0, 0.2, 0.5 °C; seed 42; bias configured; common random numbers) | `test_validation.py`; actual results in `data/results/robustness.json`, `reports/RESULTS_TABLE.md` §6 | Done |
 | V5 | Heater-power limitation: limit respected, unreachable targets identified, comfort degradation reported | `validation/robustness.py::run_power_limitation_robustness` (100/75/50/35 % applied to physical heater and controller estimate) | `test_validation.py`; actual: all limits respected, observed max power = cap, unreachable steps 623/960/960 at 75/50/35 %, comfort 0 % from 75 % downward | Done |
-| V6 | Automated pytest suite | `backend/tests/` (7 modules + `conftest.py`), `pytest.ini` | **145 passed, 1 warning** (fresh rerun) | Done |
+| V6 | Automated pytest suite | `backend/tests/` (7 modules + `conftest.py`), `pytest.ini` | **146 passed, 1 warning** (fresh rerun) | Done |
 | V7 | 72 h heater-power fault/restoration with logs and JSON/CSV summaries | `scripts/recovery_test.py::run_simulation`, power-limit callback, CSV/JSON/PNG outputs | Fresh output: thermostat comfort 91.1111 % → 69.5833 %, 4.0167 h recovery; smart 82.8472 % → 49.9306 %, 23.0000 h recovery, 543 unreachable steps | Done |
 
 ## 7. REST API
@@ -113,7 +113,7 @@ Status key: **Done** = implemented and verified; **Done (with documented limitat
 | D7 | `docs/ENGINEERING_MODEL.md` | Equations, component models, controller algorithms, 13-step engine order, metric definitions, validation/robustness methodology, assumptions/limitations | Numbers cross-checked against `report_data.json` | Done |
 | D8 | `docs/PROJECT_DOCUMENTATION.md` | Architecture, module responsibilities, request lifecycle, configuration system, full API reference, frontend architecture, scripts, design decisions, security notes, extension guide | Cross-checked against code | Done |
 | D9 | `docs/USER_GUIDE.md` | Dashboard tour (all 8 pages), workflows, reading the numbers, troubleshooting, accessibility | Cross-checked against `index.html`, `dashboard.js`, `app.js` | Done |
-| D10 | `docs/TESTING_AND_VALIDATION.md` | Actual test results (145 passed), test coverage per file, validation, comparison, scenarios, sensitivity, robustness, recovery, API/live checks, current browser audit, reproduction commands | Actual outputs only; sources named | Done |
+| D10 | `docs/TESTING_AND_VALIDATION.md` | Actual test results (146 passed), test coverage per file, validation, comparison, scenarios, sensitivity, robustness, recovery, API/live checks, current browser audit, reproduction commands | Actual outputs only; sources named | Done |
 | D11 | `docs/REQUIREMENTS_TRACEABILITY.md` | This document | — | Done |
 | D12 | `reports/REPORT_TEMPLATE.md` | Engineering report template with actual results pre-filled and customisation notes | `reports/REPORT_TEMPLATE.md` | Done |
 | D13 | `reports/RESULTS_TABLE.md` | Results tables auto-generated from the backend | `reports/RESULTS_TABLE.md` (generated 2026-12-22 21:28:18 UTC; header carries the generation timestamp) | Done |

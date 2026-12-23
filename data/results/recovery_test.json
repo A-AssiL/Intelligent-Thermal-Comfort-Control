@@ -65,6 +65,7 @@
         "controller": "thermostat",
         "controller_name": "Conventional thermostat with hysteresis"
       },
+      "first_reaches_lower_limit_h_after_restore": 4.016666666666666,
       "recovery_time_h_after_restore": 4.016666666666666
     },
     "occupancy_aware": {
@@ -126,6 +127,7 @@
         "controller": "occupancy_aware",
         "controller_name": "Occupancy-aware intelligent controller"
       },
+      "first_reaches_lower_limit_h_after_restore": 21.633333333333333,
       "recovery_time_h_after_restore": 23.0
     }
   }

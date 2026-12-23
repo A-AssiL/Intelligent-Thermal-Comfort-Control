@@ -93,6 +93,12 @@ def main() -> int:
 
         low = cfg.comfort.lower_c
         faulty_series = faulty.series
+        first_lower_steps = [
+            index
+            for index, time_h in enumerate(faulty_series["time_hours"])
+            if time_h >= END_H
+            and faulty_series["indoor_temperature_c"][index] >= low
+        ]
         recovery_steps = [
             index
             for index, time_h in enumerate(faulty_series["time_hours"])
@@ -100,6 +106,11 @@ def main() -> int:
             and faulty_series["occupied"][index]
             and faulty_series["indoor_temperature_c"][index] >= low
         ]
+        first_lower_h = (
+            faulty_series["time_hours"][first_lower_steps[0]] - END_H
+            if first_lower_steps
+            else None
+        )
         recovery_h = (
             faulty_series["time_hours"][recovery_steps[0]] - END_H
             if recovery_steps
@@ -108,6 +119,7 @@ def main() -> int:
         summary["controllers"][controller_id] = {
             "healthy": healthy.metrics,
             "faulty": faulty.metrics,
+            "first_reaches_lower_limit_h_after_restore": first_lower_h,
             "recovery_time_h_after_restore": recovery_h,
         }
 

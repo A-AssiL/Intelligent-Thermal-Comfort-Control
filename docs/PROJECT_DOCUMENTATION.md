@@ -112,7 +112,7 @@ backend/
 │       │                        time-step sensitivity, summary counts
 │       └── robustness.py        run_robustness_experiments: sensor noise levels, heater power levels,
 │                                reachability flags, power-limit checks
-└── tests/                    conftest.py + 7 test modules, 145 tests (see TESTING_AND_VALIDATION.md)
+└── tests/                    conftest.py + 7 test modules, 146 tests (see TESTING_AND_VALIDATION.md)
 ```
 
 Other top-level folders:
